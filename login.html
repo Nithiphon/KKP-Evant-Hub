@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>เข้าสู่ระบบ - สำหรับครู</title>
+    <link rel="icon" type="image" href="img/ChatGPT Image 21 ก.ค. 2568 00_09_22.png">
+    <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="login.css">
+</head>
+<body>
+    <div class="login-container">
+        <div class="logo-box">
+            <img src="img/517461209_1894683467974435_7734418753704190647_n-removebg-preview.png" alt="Logo">
+        </div>
+        <h1>🔐 เข้าสู่ระบบสำหรับครู</h1>
+        <form id="loginForm">
+            <div class="input-group">
+                <label for="username">ชื่อผู้ใช้</label>
+                <input type="text" id="username" name="username" required autocomplete="off">
+            </div>
+            <div class="input-group">
+                <label for="password">รหัสผ่าน</label>
+                <input type="password" id="password" name="password" required>
+            </div>
+            <button type="submit" class="btn-login">เข้าสู่ระบบ</button>
+            <div id="errorMessage" class="error-message"></div>
+        </form>
+    </div>
+
+    <script src="login.js"></script>
+</body>
+</html>

@@ -1,0 +1,363 @@
+/* ========== ABOUT PAGE STYLES ========== */
+
+/* Hero Section */
+.about-hero {
+    background: #12123b;
+background: linear-gradient(180deg, rgba(18, 18, 59, 1) 0%, rgba(0, 0, 0, 1) 92%, rgba(21, 21, 89, 0.86) 100%);
+    color: white;
+    padding: 4rem 2rem 3rem;
+    text-align: center;
+    margin-top: 0;
+}
+
+.about-hero h1 {
+    font-size: 2.5rem;
+    font-weight: 800;
+    margin-bottom: 1rem;
+}
+
+.about-hero p {
+    font-size: 1.2rem;
+    opacity: 0.95;
+    max-width: 700px;
+    margin: 0 auto;
+}
+
+/* Team Section */
+.team-section {
+    padding: 4rem 2rem;
+    background: white;
+}
+
+.team-section h2 {
+    text-align: center;
+    font-size: 2.2rem;
+    color: var(--primary);
+    margin-bottom: 1rem;
+}
+
+.team-subtitle {
+    text-align: center;
+    color: var(--text-light);
+    font-size: 1.1rem;
+    margin-bottom: 3rem;
+}
+
+.team-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2.5rem;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+/* Team Cards */
+.team-card {
+    background: linear-gradient(135deg, #f8fafc 0%, #ffffff 100%);
+    border-radius: 20px;
+    padding: 2.5rem;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border: 2px solid transparent;
+}
+
+.team-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+    border-color: var(--primary);
+}
+
+/* Team Avatar */
+.team-avatar {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    margin: 0 auto 1.5rem;
+    background: linear-gradient(135deg, var(--primary), var(--primary-light));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 4rem;
+    color: white;
+    border: 5px solid white;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+.team-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+}
+
+/* Team Info */
+.team-name {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 0.5rem;
+}
+
+.team-role {
+    font-size: 1rem;
+    color: white;
+    background: linear-gradient(135deg, var(--primary), var(--primary-light));
+    padding: 0.5rem 1.5rem;
+    border-radius: 50px;
+    display: inline-block;
+    margin-bottom: 1.5rem;
+    font-weight: 600;
+}
+
+.team-description {
+    color: var(--text-light);
+    line-height: 1.8;
+    margin-bottom: 1.5rem;
+    font-size: 0.95rem;
+}
+
+/* Team Responsibilities */
+.team-responsibilities {
+    text-align: left;
+    margin-top: 1.5rem;
+    padding-top: 1.5rem;
+    border-top: 2px solid #e2e8f0;
+}
+
+.team-responsibilities h4 {
+    font-size: 1rem;
+    color: var(--primary);
+    margin-bottom: 0.75rem;
+    font-weight: 700;
+}
+
+.team-responsibilities ul {
+    list-style: none;
+    padding: 0;
+}
+
+.team-responsibilities li {
+    padding: 0.5rem 0;
+    color: var(--text);
+    font-size: 0.9rem;
+    display: flex;
+    align-items: start;
+    gap: 0.5rem;
+}
+
+.team-responsibilities li:before {
+    content: "✓";
+    color: var(--secondary);
+    font-weight: bold;
+    font-size: 1.2rem;
+}
+
+/* Team Contact Buttons */
+.team-contact {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-top: 1.5rem;
+}
+
+.contact-btn {
+    padding: 0.5rem 1.2rem;
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.contact-btn.email {
+    background: #e8f4f8;
+    color: #0077b5;
+    border: 1px solid #0077b5;
+}
+
+.contact-btn.email:hover {
+    background: #0077b5;
+    color: white;
+}
+
+.contact-btn.facebook {
+    background: #e7f3ff;
+    color: #1877f2;
+    border: 1px solid #1877f2;
+}
+
+.contact-btn.facebook:hover {
+    background: #1877f2;
+    color: white;
+}
+
+/* Tech Stack Section */
+.tech-stack {
+    padding: 3rem 2rem;
+    background: #f8fafc;
+}
+
+.tech-stack h2 {
+    text-align: center;
+    font-size: 2rem;
+    color: var(--primary);
+    margin-bottom: 2rem;
+}
+
+.tech-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 1.5rem;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.tech-item {
+    background: white;
+    padding: 1.5rem;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    transition: transform 0.3s ease;
+}
+
+.tech-item:hover {
+    transform: translateY(-5px);
+}
+
+.tech-icon {
+    font-size: 2.5rem;
+    margin-bottom: 0.75rem;
+}
+
+.tech-name {
+    font-weight: 600;
+    color: var(--text);
+    font-size: 0.95rem;
+}
+
+/* ========== MOBILE RESPONSIVE ========== */
+@media (max-width: 768px) {
+    .about-hero {
+        padding: 3rem 1.5rem 2rem;
+    }
+
+    .about-hero h1 {
+        font-size: 1.8rem;
+    }
+
+    .about-hero p {
+        font-size: 1rem;
+    }
+
+    .team-section {
+        padding: 2rem 1rem;
+    }
+
+    .team-section h2 {
+        font-size: 1.8rem;
+    }
+
+    .team-subtitle {
+        font-size: 1rem;
+    }
+
+    .team-container {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+
+    .team-card {
+        padding: 2rem 1.5rem;
+    }
+
+    .team-avatar {
+        width: 120px;
+        height: 120px;
+        font-size: 3rem;
+    }
+
+    .team-name {
+        font-size: 1.3rem;
+    }
+
+    .team-role {
+        font-size: 0.9rem;
+        padding: 0.4rem 1.2rem;
+    }
+
+    .team-description {
+        font-size: 0.9rem;
+    }
+
+    .team-responsibilities h4 {
+        font-size: 0.95rem;
+    }
+
+    .team-responsibilities li {
+        font-size: 0.85rem;
+    }
+
+    .contact-btn {
+        font-size: 0.85rem;
+        padding: 0.45rem 1rem;
+    }
+
+    .tech-stack {
+        padding: 2rem 1rem;
+    }
+
+    .tech-stack h2 {
+        font-size: 1.6rem;
+    }
+
+    .tech-grid {
+        grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+        gap: 1rem;
+    }
+
+    .tech-item {
+        padding: 1.2rem;
+    }
+
+    .tech-icon {
+        font-size: 2rem;
+    }
+
+    .tech-name {
+        font-size: 0.85rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .about-hero h1 {
+        font-size: 1.5rem;
+    }
+
+    .about-hero p {
+        font-size: 0.95rem;
+    }
+
+    .team-avatar {
+        width: 100px;
+        height: 100px;
+        font-size: 2.5rem;
+    }
+
+    .team-card {
+        padding: 1.5rem 1rem;
+    }
+
+    .team-name {
+        font-size: 1.2rem;
+    }
+
+    .tech-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}

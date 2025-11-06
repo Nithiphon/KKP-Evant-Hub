@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>แอดมิน - จัดการกิจกรรม</title>
+    <link rel="icon" type="image" href="img/ChatGPT Image 21 ก.ค. 2568 00_09_22.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="add.css">
+    
+    <!-- Firebase -->
+    <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-firestore-compat.js"></script>
+    <script>
+        const firebaseConfig = {
+            apiKey: "AIzaSyBs2S4N7Bzlt3xBmHUm2gKSob39j8XYAgk",
+            authDomain: "kkp-event-achive-40a91.firebaseapp.com",
+            projectId: "kkp-event-achive-40a91",
+            storageBucket: "kkp-event-achive-40a91.firebasestorage.app",
+            messagingSenderId: "557763227589",
+            appId: "1:557763227589:web:4087b476b6e2a464e1a5ac",
+            measurementId: "G-YE1MBT0KH7"
+        };
+
+        try {
+            firebase.initializeApp(firebaseConfig);
+            const db = firebase.firestore();
+            window.db = db;
+        } catch (error) {
+            console.error('Firebase initialization failed:', error);
+        }
+    </script>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <img src="img/517461209_1894683467974435_7734418753704190647_n-removebg-preview.png" alt="Logo" class="logo">
+                <h1 class="nav-title">จัดการกิจกรรม</h1>
+                <span class="admin-badge">ADMIN</span>
+            </div>
+            <div class="nav-actions">
+                <a href="index.html" class="btn btn-secondary">กลับหน้าแรก</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container">
+        <!-- Add Activity Section -->
+        <section class="section">
+            <div class="section-header">
+                <h2 class="section-title">➕ เพิ่มกิจกรรมใหม่</h2>
+            </div>
+
+            <div class="card">
+                <div class="warning-box">
+                    <div class="warning-icon">⚠️</div>
+                    <div>
+                        <h3>คำเตือนเรื่องความปลอดภัย</h3>
+                        <p>โปรดตรวจสอบและเช็คข้อมูลให้ดีก่อนจะอัปโหลด</p>
+                    </div>
+                </div>
+
+                <form id="activityForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="activityName">ชื่อกิจกรรม *</label>
+                            <input type="text" id="activityName" name="activityName" required placeholder="เช่น กีฬาสีประจำปี 2567">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="activityDate">วันที่จัดกิจกรรม *</label>
+                            <input type="date" id="activityDate" name="activityDate" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="activityTags">แท็ก *</label>
+                        <input type="text" id="activityTags" name="activityTags" required placeholder="เช่น กีฬาสี, กิจกรรม, การแข่งขัน">
+                        <small>คั่นแต่ละแท็กด้วยเครื่องหมายจุลภาค (,)</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="coverImage">รูปภาพหน้าปก</label>
+                        <input type="file" id="coverImage" name="coverImage" accept="image/*">
+                        <small>แนะนำขนาดไม่เกิน 800KB เพื่อการโหลดที่เร็ว</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="activityDescription">รายละเอียดกิจกรรม *</label>
+                        <textarea id="activityDescription" name="activityDescription" required placeholder="เช่น กิจกรรมกีฬาสีประจำปี 2567..."></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="driveLinks">ลิงค์ Google Drive *</label>
+                        <textarea id="driveLinks" name="driveLinks" required placeholder="วางลิงค์ Google Drive ที่นี่ (แต่ละลิงค์ขึ้นบรรทัดใหม่)"></textarea>
+                        <small>สามารถใส่หลายลิงค์ได้ โดยให้ขึ้นบรรทัดใหม่สำหรับแต่ละลิงค์</small>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary btn-large">
+                        <span class="btn-icon">✓</span>
+                        เพิ่มกิจกรรม
+                    </button>
+                </form>
+            </div>
+        </section>
+
+        <!-- Manage Activities Section -->
+        <section class="section">
+            <div class="section-header">
+                <h2 class="section-title">📋 จัดการกิจกรรม</h2>
+                <div class="stats">
+                    <span class="stat-item">ทั้งหมด: <strong id="totalCount">0</strong></span>
+                </div>
+            </div>
+
+            <!-- Search -->
+            <div class="search-container">
+                <input type="text" id="searchInput" placeholder="🔍 ค้นหากิจกรรม..." class="search-input">
+            </div>
+
+            <!-- Activities List -->
+            <div id="activitiesList" class="activities-list">
+                <div class="empty-state">
+                    <div class="empty-icon">📭</div>
+                    <h3>ยังไม่มีกิจกรรม</h3>
+                    <p>เริ่มต้นเพิ่มกิจกรรมแรกของคุณได้เลย</p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Delete Confirmation Modal -->
+    <div id="deleteModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>⚠️ ยืนยันการลบ</h3>
+            </div>
+            <div class="modal-body">
+                <p>คุณแน่ใจหรือไม่ที่จะลบกิจกรรม "<strong id="deleteActivityName"></strong>"</p>
+                <p class="warning-text">การดำเนินการนี้ไม่สามารถย้อนกลับได้</p>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeDeleteModal()">ยกเลิก</button>
+                <button class="btn btn-danger" onclick="confirmDelete()">ลบกิจกรรม</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast"></div>
+
+    <script src="activity.js"></script>
+</body>
+</html>

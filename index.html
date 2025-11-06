@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>กิจกรรมและรูปภาพ - โรงเรียนกุดข้าวปุ้นวิทยา</title>
+    <link rel="icon" type="image" href="img/ChatGPT Image 21 ก.ค. 2568 00_09_22.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Itim font (added per user request) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Itim&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <!-- ใส่ใน <head> ของ HTML -->
+        <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-app-compat.js"></script>
+        <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-firestore-compat.js"></script>
+        <script>
+          // Config จาก Environment Variables หรือใช้ค่า default
+          const firebaseConfig = {
+            apiKey: "AIzaSyBs2S4N7Bzlt3xBmHUm2gKSob39j8XYAgk",
+            authDomain: "kkp-event-achive-40a91.firebaseapp.com",
+            projectId: "kkp-event-achive-40a91",
+            storageBucket: "kkp-event-achive-40a91.firebasestorage.app",
+            messagingSenderId: "557763227589",
+            appId: "1:557763227589:web:4087b476b6e2a464e1a5ac",
+            measurementId: "G-YE1MBT0KH7"
+                };
+          // Initialize Firebase with error handling
+          try {
+            firebase.initializeApp(firebaseConfig);
+            const db = firebase.firestore();
+            window.db = db; // Make db globally available
+          } catch (error) {
+            console.error('Firebase initialization failed:', error);
+            // Show user-friendly error message
+            document.addEventListener('DOMContentLoaded', function() {
+              const container = document.querySelector('.container');
+              if (container) {
+                container.innerHTML = `
+                  <div style="text-align: center; padding: 50px; color: #e53e3e;">
+                    <h2>⚠️ เกิดข้อผิดพลาดในการเชื่อมต่อ</h2>
+                    <p>กรุณาลองใหม่อีกครั้งในภายหลัง</p>
+                    <button onclick="location.reload()" style="padding: 10px 20px; background: #44da5a; color: white; border: none; border-radius: 5px; cursor: pointer;">
+                      ลองใหม่
+                    </button>
+                  </div>
+                `;
+              }
+            });
+          }
+        </script>
+</head>
+<body>
+    <!-- Mobile Header -->
+    <header class="mobile-header">
+        <div class="mobile-logo-container">
+            <img src="img/517461209_1894683467974435_7734418753704190647_n-removebg-preview.png" alt="Logo" class="mobile-logo">
+            <div class="mobile-school-name">
+                <h1>กิจกรรมและรูปภาพ</h1>
+            </div>
+        </div>
+        <button class="hamburger" id="hamburger">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+    </header>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobileMenu">
+        <nav class="mobile-nav">
+            <ul>
+                <li><a href="#hero">หน้าแรก</a></li>
+                <li><a href="#activities">กิจกรรม</a></li>
+                <li class="mobile-category-title">หมวดหมู่</li>
+                <li><button class="mobile-category-btn" data-tag="วิชาการ">วิชาการ</button></li>
+                <li><button class="mobile-category-btn" data-tag="การแข่งขัน">การแข่งขัน</button></li>
+                <li><button class="mobile-category-btn" data-tag="การจบการศึกษา">การจบการศึกษา</button></li>
+                <li><button class="mobile-category-btn" data-tag="">ทั้งหมด</button></li>
+                <li><a href="#about">เกี่ยวกับเรา</a></li>
+                <li><a href="login.html" class="mobile-for-teacher">สำหรับครู</a></li>
+            </ul>
+        </nav>
+    </div>
+
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+        <div class="logo-container">
+            <img src="img/517461209_1894683467974435_7734418753704190647_n-removebg-preview.png" alt="Logo" class="logo">
+            <div class="school-name">
+                <h1>กิจกรรมและรูปภาพ</h1>
+                <p>โรงเรียนกุดข้าวปุ้นวิทยา</p>
+            </div>
+        </div>
+        <nav class="sidebar-nav">
+            <ul>
+                <li><a href="#hero">หน้าแรก</a></li>
+                <li><a href="#activities">กิจกรรม</a></li>
+                <div class="category-buttons">
+                <button class="category-btn" data-tag="วิชาการ">วิชาการ</button>
+                <button class="category-btn" data-tag="การแข่งขัน">การแข่งขัน</button>
+                <button class="category-btn" data-tag="การจบการศึกษา">การจบการศึกษา</button>
+                <button class="category-btn" data-tag="">ทั้งหมด</button>
+                </div>
+                <li><a href="#about">เกี่ยวกับเรา</a></li>
+                <li><a href="about.html">ทีมนักพัฒนา</a></li>
+                <li><a href="login.html" class="for-teacher">สำหรับครู</a></li>
+            </ul>
+        </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Hero Section -->
+        <section id="hero" class="hero">
+            <img src="img/517461209_1894683467974435_7734418753704190647_n-removebg-preview.png" alt="Logo" class="hero-logo">
+            <div class="hero-header">
+                <h1>เว็บไซต์รวมรูปภาพกิจกรรมโรงเรียนกุดข้าวปุ้นวิทยา</h1>
+            </div>
+            <div class="hero-content">
+                <div class="intro-box">
+                    <h2>📸 รวบรวมกิจกรรมและรูปภาพ</h2>
+                    <p>เว็บไซต์รวบรวมรูปภาพและลิงค์กิจกรรมต่างๆ ของโรงเรียนกุดข้าวปุ้นวิทยา</p>
+                    <div class="guide-section">
+                        <h3>คำอธิบายเพิ่มเติม</h3>
+                        <ol>
+                            <li><strong>ค้นหากิจกรรม</strong> ด้วยการพิมพ์ชื่อหรือแท็ก (เช่น วิชาการ)</li>
+                            <li><strong>คลิก ดูรูปภาพ</strong> เพื่อดูรูปภาพทั้งหมดโดยจะเป็นลิงก์ Google Drive</li>
+                            <li><strong>รูปภาพภายในเว็บทั้งหมดจะถูกเพิ่มโดยครู</strong> หรือนักเรียนที่ได้รับอนุญาต</li>
+                        </ol>
+                        <p style="margin-top: 12px; font-size: 0.95em; color: #555;">
+                            📌 ไม่เจอรูป? ลองติดต่อครูผู้ดูแล หรือเสนอให้เพิ่มกิจกรรมใหม่!
+                        </p>
+                    </div>
+                </div>
+                <div class="hero-image">
+                    <div class="img-n"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Activities Section -->
+        <section id="activities" class="activities-section">
+            <div class="section-header">
+                <h2>กิจกรรม</h2>
+                <div class="search-box">
+                    <input type="text" 
+                           id="searchInput" 
+                           list="tagList"
+                           placeholder="พิมพ์เพื่อค้นหาแท็ก..." 
+                           class="search-input">
+                    <datalist id="tagList">
+                        <option value="กีฬาสี">
+                        <option value="วันสำคัญ">
+                        <option value="กิจกรรมนอกหลักสูตร">
+                        <option value="การแข่งขัน">
+                        <option value="พิธีการ">
+                        <option value="ทริปศึกษา">
+                        <option value="งานแสดง">
+                        <option value="การประชุม">
+                        <option value="กิจกรรมอาสา">
+                        <option value="งานเลี้ยง">
+                        <option value="วิชาการ">
+                        <option value="การจบการศึกษา">
+                    </datalist>
+                </div>
+
+                <!-- ปุ่มหมวดหมู่ -->
+                <div class="category-buttons">
+                    <button class="category-btn" data-tag="วิชาการ">วิชาการ</button>
+                    <button class="category-btn" data-tag="การแข่งขัน">การแข่งขัน</button>
+                    <button class="category-btn" data-tag="การจบการศึกษา">การจบการศึกษา</button>
+                    <button class="category-btn" data-tag="">ทั้งหมด</button>
+                </div>
+            </div>
+            <div id="activitiesGrid" class="activity-list">
+                <div class="empty-state">
+                    <h3>ยังไม่มีข้อมูลกิจกรรม</h3>
+                    <p>เป็นคนแรกที่แบ่งปันกิจกรรมของคุณกับทุกคน</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="about-section">
+            <div class="section-header">
+                <h2>เกี่ยวกับเรา</h2>
+            </div>
+            <div class="about-content">
+                <p>เว็บไซต์รวบรวมกิจกรรมและรูปภาพ เป็นแหล่งรวบรวมรูปภาพและลิงค์กิจกรรมต่างๆ 
+                    ของโรงเรียนกุดข้าวปุ้นวิทยา เว็บไซต์นี้ถูกสร้างขึ้นมาเพื่อเป็นพื้นที่แบ่งปัน
+                    และเก็บรักษาความทรงจำของกิจกรรมต่างๆ ที่เกิดขึ้นในโรงเรียน</p>
+                <div class="features">
+                    <div class="feature">
+                        <div class="feature-icon">📸</div>
+                        <div class="feature-text">
+                            <h4>รูปภาพกิจกรรมหลากหลาย</h4>
+                            <p>รวบรวมรูปภาพจากกิจกรรมต่างๆ ของโรงเรียน</p>
+                        </div>
+                    </div>
+                    <div class="feature">
+                        <div class="feature-icon">🔗</div>
+                        <div class="feature-text">
+                            <h4>ลิงค์ Google Drive</h4>
+                            <p>เข้าถึงรูปภาพและไฟล์ต่างๆ ผ่านลิงค์ Google Drive</p>
+                        </div>
+                    </div>
+                    <div class="feature">
+                        <div class="feature-icon">🤝</div>
+                        <div class="feature-text">
+                            <h4>การแบ่งปันความทรงจำ</h4>
+                            <p>ทุกคนสามารถแบ่งปันรูปภาพและกิจกรรมที่สนใจ</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>ติดต่อเรา</h3>
+                    <p>📞 045 959 765</p>
+                    <p>✉️ tsackkp1@gmail.com</p>
+                    <p>240 หมู่ 1, Ubon Ratchathani, Thailand, Ubon Ratchathani</p>
+                </div>
+                <div class="footer-section">
+                    <h3>ลิงก์ด่วน</h3>
+                    <ul>
+                        <li><a href="#hero">หน้าแรก</a></li>
+                        <li><a href="#activities">กิจกรรม</a></li>
+                        <li><a href="#about">เกี่ยวกับเรา</a></li>
+                        <li><a href="#contact">ติดต่อ</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>ติดตามเรา</h3>
+                    <div class="social-links">
+                        <a href="https://web.facebook.com/profile.php?id=100057212599778" class="social-link">Facebook</a>
+                        <a href="#" class="social-link">Instagram</a>
+                        <a href="#" class="social-link">LINE</a>
+                        <a href="https://my-portfolio-3e064.web.app/" class="social-link">นักพัฒนา</a>
+                    </div>
+                </div> 
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 โรงเรียนกุดข้าวปุ้นวิทยา. สงวนลิขสิทธิ์.</p>
+            </div>
+        </footer>
+    </main>
+
+    <script src="script.js"></script>
+    <div id="toast"></div>
+</body>
+</html>
